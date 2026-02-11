@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para Karina 💗</title>
+<style>
+body {
+  margin: 0; font-family: Arial, sans-serif; overflow: hidden; background:#000;
+}
+
+/* VIDEO DE FONDO */
+.video-bg {
+  position: fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2;
+  filter: brightness(0.6);
+}
+.video-pulse {
+  animation: pulseBg 1.2s ease-in-out infinite;
+}
+@keyframes pulseBg {
+  0% {transform:scale(1); filter:brightness(0.65);}
+  50% {transform:scale(1.01); filter:brightness(0.85);}
+  100% {transform:scale(1); filter:brightness(0.65);}
+}
+
+/* TARJETA */
+.card {
+  background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,240,245,0.95));
+  padding:30px; border-radius:30px; text-align:center; max-width:420px; margin:6vh auto;
+  box-shadow:0 0 20px rgba(255,77,136,0.5),0 0 35px rgba(214,199,255,0.3); /* luz base */
+  z-index:2;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.5s ease;
+}
+
+/* GLOW INTENSIDAD */
+.card-glow-play {
+  box-shadow:0 0 35px rgba(255,77,136,0.8),0 0 60px rgba(214,199,255,0.5);
+}
+
+h1{color:#ff4d88;} p{color:#444; font-size:17px;}
+.taylor-img{width:100%; border-radius:20px; margin:15px 0; box-shadow:0 10px 20px rgba(0,0,0,0.3);}
+
+/* BOTONES ESTILO SPOTIFY */
+.controls{margin-top:20px; display:flex; justify-content:center; gap:15px;}
+.controls button {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display:flex; align-items:center; justify-content:center;
+  font-weight:bold; font-size:20px;
+  transition: transform 0.3s;
+}
+
+/* TODOS LOS BOTONES CON DEGRADADO ANIMADO */
+#playBtn, #backBtn, #forwardBtn {
+  background: linear-gradient(270deg, #ff77aa, #d6c7ff, #ffd6e8);
+  background-size: 600% 600%;
+  animation: animateGradient 5s ease infinite;
+  color: white;
+}
+#playBtn.paused { transform: scale(1); }
+.controls button:hover { transform: scale(1.15); }
+
+/* ANIMACIONES GRADIENT */
+@keyframes animateGradient {
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+/* BARRA TIPO SPOTIFY */
+.time-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 80%;
+  margin: 25px auto 0 auto;
+  font-size: 14px;
+  color: black;
+  position: relative;
+}
+
+.progress-container {
+  flex: 1;
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 4px;
+  margin: 0 10px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(270deg, #ff77aa, #d6c7ff, #ffd6e8);
+  background-size: 600% 600%;
+  animation: animateGradient 5s ease infinite;
+}
+
+/* FRASES DE LA CANCION DEBJO DE LA BARRA */
+.lyric {
+  margin-top: 10px;
+  width: 100%;
+  text-align: center;
+  font-weight: 600;
+  font-size: 16px;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(90deg,#f7b7d2,#d6c7ff,#ffd6e8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+/* ELEMENTOS FLOTAANTES: CORAZONES, ESTRELLAS, MARIPOSAS, FLORES Y TULIPÁN 🌷 */
+.floating {
+  position: fixed;
+  bottom: -30px;
+  z-index: 1;
+  animation: float 6s linear forwards;
+  font-size: 18px;
+  pointer-events: none;
+  user-select: none;
+  background: linear-gradient(90deg,#f7b7d2,#d6c7ff,#ffd6e8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@keyframes float{
+  0%{transform:translateY(0) translateX(0); opacity:0;}
+  10%{opacity:1;}
+  100%{transform:translateY(-110vh) translateX(var(--xMove,0px)); opacity:0;}
+}
+
+/* LOVER COLOR */
+.lover-word{background:linear-gradient(90deg,#f7b7d2,#d6c7ff); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight:700;}
+.lover-active{animation:loverGlow 1.8s ease-in-out infinite alternate;}
+@keyframes loverGlow{from{text-shadow:0 0 6px #f7b7d2;} to{text-shadow:0 0 14px #f7b7d2,0 0 28px #d6c7ff,0 0 40px #ffd6e8;}}
+</style>
+</head>
+<body>
+
+<video id="bgVideo" class="video-bg" muted loop playsinline>
+  <source src="lover.mp4" type="video/mp4">
+</video>
+
+<div class="card" id="card">
+  <h1>Para Karina 🤍</h1>
+  <img src="taylor1.jpg" class="taylor-img">
+  <p>Dicen que <strong class="lover-word">Lover</strong> es elegir a alguien todos los días… 🦋</p>
+  <p>y yo siempre te elegiría a ti. 💐</p>
+  <p style="color:#ff4d88; font-size:19px;">¿Escuchamos lover juntos? ✨</p>
+
+  <div class="controls">
+    <button id="backBtn">⏮︎</button>
+    <button id="playBtn">▶</button>
+    <button id="forwardBtn">⏭︎</button>
+  </div>
+
+  <div class="time-container">
+    <span id="currentTime">0:00</span>
+    <div class="progress-container">
+      <div class="progress" id="progress"></div>
+    </div>
+    <span id="durationTime">-3:58</span>
+  </div>
+
+  <div class="lyric" id="lyric"></div>
+
+  <audio id="song">
+    <source src="lover.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<script>
+const loverColors=["#f7b7d2","#d6c7ff","#ffd6e8"];
+const card=document.getElementById("card");
+const video=document.getElementById("bgVideo");
+const song=document.getElementById("song");
+const loverWord=document.querySelector(".lover-word");
+const playBtn=document.getElementById("playBtn");
+const backBtn=document.getElementById("backBtn");
+const forwardBtn=document.getElementById("forwardBtn");
+const progress=document.getElementById("progress");
+const currentTimeEl=document.getElementById("currentTime");
+const durationTimeEl=document.getElementById("durationTime");
+const progressContainer=document.querySelector(".progress-container");
+const lyricEl=document.getElementById("lyric");
+
+const lyrics = [
+  {time:5, text:"Karina… tú eres mi sol ☀️", duration:5},
+  {time:15, text:"Cada día te elijo a ti 💖", duration:5},
+  {time:30, text:"Eres mi melodía favorita 🎶", duration:5},
+  {time:45, text:"Mi corazón late por ti ❤️", duration:5},
+  {time:60, text:"Siempre juntos, siempre nosotros 🤍", duration:5},
+  {time:80, text:"Tu risa ilumina mi mundo ✨", duration:5},
+  {time:100, text:"No hay nadie como tú 🌸", duration:5},
+  {time:120, text:"Cada momento contigo es único 💐", duration:5},
+  {time:150, text:"Eres mi canción favorita 🎵", duration:5},
+  {time:180, text:"Karina… siempre te querré 💞", duration:5}
+];
+
+// FLUTUANTES LOVER
+function spawnFloating(char){
+  const f=document.createElement("div");
+  f.className="floating";
+  f.innerHTML=char;
+  f.style.fontSize=(14+Math.random()*22)+"px";
+  f.style.left=Math.random()*window.innerWidth+"px";
+  f.style.setProperty('--xMove',(Math.random()-0.5)*100+'px');
+  document.body.appendChild(f);
+  setTimeout(()=>f.remove(),6000);
+}
+
+let heartsInterval;
+function startHearts(){
+  spawnFloating("♥");
+  spawnFloating("✨");
+  spawnFloating("🦋");
+  spawnFloating("🌸");
+  spawnFloating("🌷"); 
+  heartsInterval=setInterval(()=>{
+    spawnFloating("♥");
+    spawnFloating("✨");
+    spawnFloating("🦋");
+    spawnFloating("🌸");
+    spawnFloating("🌷"); 
+  },400);
+}
+function stopHearts(){clearInterval(heartsInterval);}
+
+// BOTONES
+playBtn.addEventListener("click", ()=>{
+  if(song.paused){
+    song.play(); video.play(); playBtn.textContent="⏸"; playBtn.classList.remove("paused"); startHearts();
+    card.style.boxShadow="0 0 35px rgba(255,77,136,0.8),0 0 60px rgba(214,199,255,0.5)"; // glow más intenso
+  }else{
+    song.pause(); video.pause(); playBtn.textContent="▶"; playBtn.classList.add("paused"); stopHearts();
+    card.style.boxShadow="0 0 20px rgba(255,77,136,0.5),0 0 35px rgba(214,199,255,0.3)"; // glow tenue pero siempre prendido
+  }
+});
+backBtn.addEventListener("click", ()=>{ let newTime = Math.max(0, song.currentTime - 10); song.currentTime = newTime; video.currentTime = newTime; });
+forwardBtn.addEventListener("click", ()=>{ let newTime = Math.min(song.duration, song.currentTime + 10); song.currentTime = newTime; video.currentTime = newTime; });
+progressContainer.addEventListener("click",(e)=>{
+  const rect=progressContainer.getBoundingClientRect();
+  const pos=(e.clientX-rect.left)/rect.width;
+  song.currentTime=pos*song.duration; video.currentTime=pos*song.duration;
+});
+
+song.ontimeupdate=()=>{
+  const percent=(song.currentTime/song.duration)*100;
+  progress.style.width=percent+"%";
+
+  const curMins=Math.floor(song.currentTime/60);
+  const curSecs=Math.floor(song.currentTime%60);
+  currentTimeEl.textContent=`${curMins}:${curSecs<10?"0"+curSecs:curSecs}`;
+
+  const remain=song.duration-song.currentTime;
+  const remMins=Math.floor(remain/60);
+  const remSecs=Math.floor(remain%60);
+  durationTimeEl.textContent=`-${remMins}:${remSecs<10?"0"+remSecs:remSecs}`;
+
+  let lyricFound=false;
+  lyrics.forEach(l => {
+    if(song.currentTime >= l.time && song.currentTime <= l.time + l.duration){
+      lyricEl.textContent = l.text;
+      lyricEl.style.opacity = 1;
+      lyricFound=true;
+    }
+  });
+  if(!lyricFound){
+    lyricEl.style.opacity = 0;
+  }
+
+  if(song.currentTime>126 && song.currentTime<238){
+    video.classList.add("video-pulse");
+    spawnFloating("♥"); spawnFloating("✨"); spawnFloating("🦋"); spawnFloating("🌸"); spawnFloating("🌷");
+  } else video.classList.remove("video-pulse");
+};
+
+// INICIALIZAR GLOW
+card.style.boxShadow="0 0 20px rgba(255,77,136,0.5),0 0 35px rgba(214,199,255,0.3)"; // siempre prendido
+
+function playLover(){
+  video.currentTime=0; song.currentTime=0;
+  lyricEl.textContent=""; lyricEl.style.opacity=0;
+  video.play(); song.play(); loverWord.classList.add("lover-active");
+  playBtn.textContent="⏸"; playBtn.classList.remove("paused");
+  startHearts();
+  card.style.boxShadow="0 0 35px rgba(255,77,136,0.8),0 0 60px rgba(214,199,255,0.5)"; // glow más intenso
+}
+</script>
+</body>
+</html>
